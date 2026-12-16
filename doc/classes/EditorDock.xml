@@ -203,7 +203,16 @@
 		<constant name="DOCK_SLOT_MAIN_SCREEN" value="11" enum="DockSlot">
 			The editor's main screen.
 		</constant>
-		<constant name="DOCK_SLOT_MAX" value="12" enum="DockSlot">
+		<constant name="DOCK_SLOT_RIGHT_FAR_U" value="12" enum="DockSlot">
+			Dock slot, right side, upper part of the third column (empty in default layout).
+		</constant>
+		<constant name="DOCK_SLOT_RIGHT_FAR_B" value="13" enum="DockSlot">
+			Dock slot, right side, bottom part of the third column (empty in default layout).
+		</constant>
+		<constant name="DOCK_SLOT_MAIN_SCREEN_BOTTOM" value="14" enum="DockSlot">
+			Second main screen area, below the main screen (empty in default layout). Allows showing two main screen docks at the same time, e.g. 3D and Game.
+		</constant>
+		<constant name="DOCK_SLOT_MAX" value="15" enum="DockSlot">
 			Represents the size of the [enum DockSlot] enum.
 		</constant>
 	</constants>

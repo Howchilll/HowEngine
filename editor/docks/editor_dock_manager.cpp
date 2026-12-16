@@ -534,6 +534,13 @@ void EditorDockManager::save_docks_to_config(Ref<ConfigFile> p_layout, const Str
 			value = bottom_hsplit->get_split_offsets()[0];
 		}
 		p_layout->set_value(p_section, "dock_bottom_split", value);
+
+		// Same for the two main screen areas.
+		value = 0;
+		if (main_screen_vsplit->get_child_as_control(1)->is_visible()) {
+			value = main_screen_vsplit->get_split_offset() / EDSCALE;
+		}
+		p_layout->set_value(p_section, "dock_main_screen_split", value);
 	}
 }
 
@@ -630,6 +637,11 @@ void EditorDockManager::load_docks_from_config(Ref<ConfigFile> p_layout, const S
 	if (bottom_hsplit->get_child_as_control(1)->is_visible()) {
 		offsets = { p_layout->get_value(p_section, "dock_bottom_split", 0) };
 		bottom_hsplit->set_split_offsets(offsets);
+	}
+
+	// Same for the two main screen areas.
+	if (main_screen_vsplit->get_child_as_control(1)->is_visible()) {
+		main_screen_vsplit->set_split_offset(int(p_layout->get_value(p_section, "dock_main_screen_split", 0)) * EDSCALE);
 	}
 
 	update_docks_menu();

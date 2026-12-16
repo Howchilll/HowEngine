@@ -181,7 +181,8 @@ void EditorMainScreen::remove_main_plugin(EditorPlugin *p_editor) {
 EditorMainScreen::EditorMainScreen() :
 		DockTabContainer(EditorDock::DOCK_SLOT_MAIN_SCREEN) {
 	layout = EditorDock::DOCK_LAYOUT_MAIN_SCREEN;
-	grid_rect = Rect2i(2, 0, 4, 4);
+	grid_rect = Rect2i(2, 0, 4, 2);
+	add_margin_valid_drop(SIDE_BOTTOM, EditorDock::DOCK_SLOT_MAIN_SCREEN_BOTTOM);
 
 	set_theme_type_variation("MainScreenContainer");
 	set_custom_minimum_size(Size2(0, 80) * EDSCALE);
@@ -198,4 +199,23 @@ EditorMainScreen::EditorMainScreen() :
 	Ref<StyleBoxEmpty> sb;
 	sb.instantiate();
 	add_theme_style_override(SceneStringName(panel), sb);
+}
+
+void EditorMainScreenBottom::update_visibility() {
+	// Like the main screen, this stays visible in distraction-free mode.
+	set_visible(get_tab_count() > 0);
+}
+
+bool EditorMainScreenBottom::can_switch_dock() const {
+	EditorDock *dock = get_dock(get_current_tab());
+	return !dock || dock->is_allow_switch_screen();
+}
+
+EditorMainScreenBottom::EditorMainScreenBottom() :
+		DockTabContainer(EditorDock::DOCK_SLOT_MAIN_SCREEN_BOTTOM) {
+	layout = EditorDock::DOCK_LAYOUT_MAIN_SCREEN;
+	grid_rect = Rect2i(2, 2, 4, 2);
+
+	set_custom_minimum_size(Size2(0, 80) * EDSCALE);
+	set_v_size_flags(Control::SIZE_EXPAND_FILL);
 }

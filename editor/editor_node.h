@@ -88,6 +88,7 @@ class EditorFolding;
 class EditorLayoutsDialog;
 class EditorLog;
 class EditorMainScreen;
+class EditorMainScreenBottom;
 class EditorNativeShaderSourceVisualizer;
 class EditorPluginList;
 class EditorResourcePreview;
@@ -319,6 +320,7 @@ private:
 	DockSplitContainer *main_hsplit = nullptr;
 	DockSplitContainer *right_l_vsplit = nullptr;
 	DockSplitContainer *right_r_vsplit = nullptr;
+	DockSplitContainer *right_far_vsplit = nullptr;
 	DockSplitContainer *center_split = nullptr;
 
 	// Main tabs.
@@ -424,6 +426,7 @@ private:
 	MenuButton *update_spinner = nullptr;
 
 	EditorMainScreen *editor_main_screen = nullptr;
+	EditorMainScreenBottom *editor_main_screen_bottom = nullptr;
 
 	AudioStreamPreviewGenerator *audio_preview_gen = nullptr;
 	ProgressDialog *progress_dialog = nullptr;

@@ -80,3 +80,14 @@ public:
 
 	EditorMainScreen();
 };
+
+// Optional area below the main screen, only visible when it contains docks.
+class EditorMainScreenBottom : public DockTabContainer {
+	GDCLASS(EditorMainScreenBottom, DockTabContainer);
+
+public:
+	virtual void update_visibility() override;
+	virtual bool can_switch_dock() const override;
+
+	EditorMainScreenBottom();
+};

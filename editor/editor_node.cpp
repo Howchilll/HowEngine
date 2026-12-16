@@ -807,6 +807,7 @@ void EditorNode::_update_theme(bool p_skip_creation) {
 		}
 
 		editor_main_screen->add_theme_style_override(SceneStringName(panel), theme->get_stylebox(SNAME("Content"), EditorStringName(EditorStyles)));
+		editor_main_screen_bottom->add_theme_style_override(SceneStringName(panel), theme->get_stylebox(SNAME("Content"), EditorStringName(EditorStyles)));
 		bottom_panel->_theme_changed();
 		distraction_free->set_button_icon(theme->get_icon(SNAME("DistractionFree"), EditorStringName(EditorIcons)));
 		update_distraction_free_button_theme();
@@ -9022,6 +9023,7 @@ EditorNode::EditorNode() {
 		DockTabContainer *dock_container = memnew(SideDockTabContainer(EditorDock::DOCK_SLOT_RIGHT_UR, Rect2i(7, 0, 1, 3)));
 		dock_container->set_name("DockSlotRightUR");
 		dock_container->add_margin_valid_drop(SIDE_LEFT, EditorDock::DOCK_SLOT_RIGHT_UL);
+		dock_container->add_margin_valid_drop(SIDE_RIGHT, EditorDock::DOCK_SLOT_RIGHT_FAR_U);
 		dock_container->add_margin_valid_drop(SIDE_BOTTOM, EditorDock::DOCK_SLOT_RIGHT_BR);
 		right_r_vsplit->add_child(dock_container);
 		dock_slots.push_back(dock_container);
@@ -9031,8 +9033,31 @@ EditorNode::EditorNode() {
 		dock_container->set_name("DockSlotRightBR");
 		dock_container->add_margin_valid_drop(SIDE_TOP, EditorDock::DOCK_SLOT_RIGHT_UR);
 		dock_container->add_margin_valid_drop(SIDE_LEFT, EditorDock::DOCK_SLOT_RIGHT_BL);
+		dock_container->add_margin_valid_drop(SIDE_RIGHT, EditorDock::DOCK_SLOT_RIGHT_FAR_B);
 		dock_container->add_margin_valid_drop(SIDE_BOTTOM, EditorDock::DOCK_SLOT_BOTTOM_R);
 		right_r_vsplit->add_child(dock_container);
+		dock_slots.push_back(dock_container);
+	}
+
+	right_far_vsplit = memnew(DockSplitContainer);
+	right_far_vsplit->set_name("DockVSplitRightFar");
+	right_far_vsplit->set_vertical(true);
+	main_hsplit->add_child(right_far_vsplit);
+	{
+		DockTabContainer *dock_container = memnew(SideDockTabContainer(EditorDock::DOCK_SLOT_RIGHT_FAR_U, Rect2i(8, 0, 1, 3)));
+		dock_container->set_name("DockSlotRightFarU");
+		dock_container->add_margin_valid_drop(SIDE_LEFT, EditorDock::DOCK_SLOT_RIGHT_UR);
+		dock_container->add_margin_valid_drop(SIDE_BOTTOM, EditorDock::DOCK_SLOT_RIGHT_FAR_B);
+		right_far_vsplit->add_child(dock_container);
+		dock_slots.push_back(dock_container);
+	}
+	{
+		DockTabContainer *dock_container = memnew(SideDockTabContainer(EditorDock::DOCK_SLOT_RIGHT_FAR_B, Rect2i(8, 3, 1, 3)));
+		dock_container->set_name("DockSlotRightFarB");
+		dock_container->add_margin_valid_drop(SIDE_TOP, EditorDock::DOCK_SLOT_RIGHT_FAR_U);
+		dock_container->add_margin_valid_drop(SIDE_LEFT, EditorDock::DOCK_SLOT_RIGHT_BR);
+		dock_container->add_margin_valid_drop(SIDE_BOTTOM, EditorDock::DOCK_SLOT_BOTTOM_R);
+		right_far_vsplit->add_child(dock_container);
 		dock_slots.push_back(dock_container);
 	}
 
@@ -9048,7 +9073,7 @@ EditorNode::EditorNode() {
 		dock_slots.push_back(dock_container);
 	}
 	{
-		DockTabContainer *dock_container = memnew(BottomSideDockTabContainer(EditorDock::DOCK_SLOT_BOTTOM_R, Rect2i(4, 6, 4, 2)));
+		DockTabContainer *dock_container = memnew(BottomSideDockTabContainer(EditorDock::DOCK_SLOT_BOTTOM_R, Rect2i(4, 6, 5, 2)));
 		dock_container->set_name("DockSlotBottomR");
 		dock_container->add_margin_valid_drop(SIDE_TOP, EditorDock::DOCK_SLOT_RIGHT_BR);
 		dock_container->add_margin_valid_drop(SIDE_LEFT, EditorDock::DOCK_SLOT_BOTTOM_L);
@@ -9063,6 +9088,7 @@ EditorNode::EditorNode() {
 	editor_dock_manager->add_vsplit(left_r_vsplit);
 	editor_dock_manager->add_vsplit(right_l_vsplit);
 	editor_dock_manager->add_vsplit(right_r_vsplit);
+	editor_dock_manager->add_vsplit(right_far_vsplit);
 
 	editor_dock_manager->set_main_vsplit(main_vsplit);
 	editor_dock_manager->set_main_hsplit(main_hsplit);
@@ -9110,11 +9136,23 @@ EditorNode::EditorNode() {
 	scene_tabs->add_extra_button(distraction_free);
 	distraction_free->connect(SceneStringName(pressed), callable_mp(this, &EditorNode::_toggle_distraction_free_mode));
 
+	DockSplitContainer *main_screen_vsplit = memnew(DockSplitContainer);
+	main_screen_vsplit->set_name("DockVSplitMainScreen");
+	main_screen_vsplit->set_vertical(true);
+	main_screen_vsplit->set_v_size_flags(Control::SIZE_EXPAND_FILL);
+	srt->add_child(main_screen_vsplit);
+	editor_dock_manager->set_main_screen_vsplit(main_screen_vsplit);
+
 	editor_main_screen = memnew(EditorMainScreen);
-	srt->add_child(editor_main_screen);
+	main_screen_vsplit->add_child(editor_main_screen);
 	title_bar->set_center_control(editor_main_screen->get_internal_container());
 
 	editor_dock_manager->register_dock_slot(editor_main_screen);
+
+	editor_main_screen_bottom = memnew(EditorMainScreenBottom);
+	editor_main_screen_bottom->set_name("DockSlotMainScreenBottom");
+	main_screen_vsplit->add_child(editor_main_screen_bottom);
+	editor_dock_manager->register_dock_slot(editor_main_screen_bottom);
 
 	scene_root = memnew(SubViewport);
 	scene_root->set_auto_translate_mode(AUTO_TRANSLATE_MODE_ALWAYS);
@@ -9890,7 +9928,7 @@ EditorNode::EditorNode() {
 		default_layout->set_value(docks_section, DockTabContainer::get_config_key(EditorDock::DOCK_SLOT_MAIN_SCREEN), vformat("%s,%s,%s,%s,%s", _2d_key, _3d_key, script_key, game_key, asset_lib_key));
 	}
 
-	int hsplits[] = { 0, dock_hsize, -dock_hsize, 0 };
+	int hsplits[] = { 0, dock_hsize, -dock_hsize, 0, 0 };
 	for (int i = 0; i < (int)std_size(hsplits); i++) {
 		default_layout->set_value(docks_section, "dock_hsplit_" + itos(i + 1), hsplits[i]);
 	}

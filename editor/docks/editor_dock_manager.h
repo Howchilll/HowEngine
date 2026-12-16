@@ -94,6 +94,7 @@ private:
 	DockSplitContainer *main_vsplit = nullptr;
 	DockSplitContainer *main_hsplit = nullptr;
 	DockSplitContainer *bottom_hsplit = nullptr;
+	DockSplitContainer *main_screen_vsplit = nullptr;
 
 	DockTabContainer *dock_slots[EditorDock::DOCK_SLOT_MAX];
 	Vector<WindowWrapper *> dock_windows;
@@ -146,6 +147,7 @@ public:
 	void set_main_vsplit(DockSplitContainer *p_split) { _register_split(&main_vsplit, p_split); }
 	void set_main_hsplit(DockSplitContainer *p_split) { _register_split(&main_hsplit, p_split); }
 	void set_bottom_hsplit(DockSplitContainer *p_split) { _register_split(&bottom_hsplit, p_split); }
+	void set_main_screen_vsplit(DockSplitContainer *p_split) { _register_split(&main_screen_vsplit, p_split); }
 	void register_dock_slot(DockTabContainer *p_tab_container);
 	int get_vsplit_count() const;
 	PopupMenu *get_docks_menu();
@@ -174,7 +176,7 @@ public:
 class DockSlotGrid : public Control {
 	GDCLASS(DockSlotGrid, Control);
 
-	static constexpr Vector2 GRID_SIZE = Vector2(8, 8);
+	static constexpr Vector2 GRID_SIZE = Vector2(9, 8);
 	static constexpr Vector2 MARGINS = Vector2(4, 8);
 	static constexpr Vector2 CELL_SIZE = Vector2(24, 12);
 	static constexpr int TABS_PER_CELL = 3;

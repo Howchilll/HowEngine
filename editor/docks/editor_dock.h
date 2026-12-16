@@ -64,6 +64,10 @@ public:
 		DOCK_SLOT_BOTTOM_L,
 		DOCK_SLOT_BOTTOM_R,
 		DOCK_SLOT_MAIN_SCREEN,
+		// Appended at the end, so slot numbers saved in existing layouts stay valid.
+		DOCK_SLOT_RIGHT_FAR_U,
+		DOCK_SLOT_RIGHT_FAR_B,
+		DOCK_SLOT_MAIN_SCREEN_BOTTOM,
 		DOCK_SLOT_MAX
 	};
 
