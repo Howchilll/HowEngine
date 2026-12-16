@@ -1,0 +1,11 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/TestPanel.cs" id="1"]
+[node name="TestPanel" type="Control"]
+script = ExtResource("1")
+[node name="Hello" type="Label" parent="."]
+unique_name_in_owner = true
+metadata/lang = "Hello"
+[node name="Go" type="Button" parent="."]
+unique_name_in_owner = true
+[node name="Fx" type="GPUParticles2D" parent="."]
+unique_name_in_owner = true

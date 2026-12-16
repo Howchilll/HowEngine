@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <OutputPath>bin/$(Configuration)</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RootNamespace>HowFrame</RootNamespace>
+    <DocumentationFile>$(OutputPath)/$(AssemblyName).xml</DocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Keeps the default values of exported properties, which the editor needs for nodes deriving from HowFrame classes. -->
+    <DefineConstants>$(DefineConstants);TOOLS</DefineConstants>
+    <Optimize>true</Optimize>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <!-- Engine-side assembly, not a game project: scripts have no res:// path. -->
+    <IsGodotToolsProject>true</IsGodotToolsProject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Description>HowFrame game framework, built into HowEngine.</Description>
+    <Authors>Howchilll</Authors>
+    <PackageId>HowFrame</PackageId>
+    <Version>4.8.0</Version>
+    <PackageVersion>$(PackageVersion_GodotSharp)</PackageVersion>
+    <RepositoryUrl>https://github.com/Howchilll/HowEngine</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="IsGodotToolsProject" />
+    <ProjectReference Include="..\GodotSharp\GodotSharp.csproj" />
+    <ProjectReference Include="..\..\..\editor\Godot.NET.Sdk\Godot.SourceGenerators\Godot.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

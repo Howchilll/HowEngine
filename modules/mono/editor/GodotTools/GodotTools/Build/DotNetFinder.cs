@@ -16,6 +16,13 @@ namespace GodotTools.Build
             // In the future, this method may do more than just search in PATH. We could look in
             // known locations or use Godot's linked nethost to search from the hostfxr location.
 
+            // HowEngine: Prefer the .NET SDK bundled next to the editor (see hostfxr_resolver.cpp).
+            string bundledDotNet = Path.Combine(
+                Path.GetDirectoryName(Godot.OS.GetExecutablePath()) ?? string.Empty,
+                "dotnet", OS.IsWindows ? "dotnet.exe" : "dotnet");
+            if (File.Exists(bundledDotNet))
+                return bundledDotNet;
+
             if (OS.IsMacOS)
             {
                 if (RuntimeInformation.OSArchitecture == Architecture.X64)

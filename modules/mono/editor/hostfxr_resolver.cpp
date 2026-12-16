@@ -272,6 +272,17 @@ bool get_dotnet_self_registered_dir(String &r_dotnet_root) {
 #endif
 }
 
+// HowEngine: A .NET SDK placed in a "dotnet" folder next to the editor takes precedence,
+// so the editor works without a system-wide installation of the required .NET version.
+bool get_bundled_dotnet_root(String &r_dotnet_root) {
+	const String bundled_dir = OS::get_singleton()->get_executable_path().get_base_dir().path_join("dotnet");
+	if (DirAccess::exists(bundled_dir.path_join("host").path_join("fxr"))) {
+		r_dotnet_root = bundled_dir;
+		return true;
+	}
+	return false;
+}
+
 bool get_file_path_from_env(const String &p_env_key, String &r_dotnet_root) {
 	String env_value = OS::get_singleton()->get_environment(p_env_key);
 
@@ -323,7 +334,8 @@ bool godotsharp::hostfxr_resolver::try_get_path_from_dotnet_root(const String &p
 }
 
 bool godotsharp::hostfxr_resolver::try_get_path(String &r_dotnet_root, String &r_fxr_path) {
-	if (!get_dotnet_root_from_env(r_dotnet_root) &&
+	if (!get_bundled_dotnet_root(r_dotnet_root) &&
+			!get_dotnet_root_from_env(r_dotnet_root) &&
 			!get_dotnet_self_registered_dir(r_dotnet_root) &&
 			!get_default_installation_dir(r_dotnet_root)) {
 		return false;

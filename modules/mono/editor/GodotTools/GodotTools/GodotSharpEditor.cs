@@ -76,6 +76,8 @@ namespace GodotTools
             {
                 pr.Step("Generating C# project...".TTR());
 
+                HowFrame.NuGetSource.Ensure();
+
                 string csprojDir = Path.GetDirectoryName(GodotSharpDirs.ProjectCsProjPath)!;
                 string slnDir = Path.GetDirectoryName(GodotSharpDirs.ProjectSlnPath)!;
                 string name = GodotSharpDirs.ProjectAssemblyName;
@@ -547,6 +549,8 @@ namespace GodotTools
             _menuPopup.AddItem("Create C# solution".TTR(), (int)MenuOptions.CreateSln);
 
             _menuPopup.IdPressed += _MenuOptionPressed;
+
+            HowFrame.HowFrameTools.Install(this);
 
             // External editor settings
             EditorDef(Settings.ExternalEditor, Variant.From(ExternalEditorId.None));
